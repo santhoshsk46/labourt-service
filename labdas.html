@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Labour Job Seeking App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --primary: #16a34a;
+      --secondary: #2563eb;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background: var(--card);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    header h1 { font-size: 1.3rem; margin: 0; }
+
+    button {
+      background: var(--secondary);
+      color: white;
+      border: none;
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .container {
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    h3 { margin-top: 0; font-size: 1rem; color: var(--muted); }
+
+    /* Profile */
+    .profile p { margin: 0.4rem 0; font-size: 0.9rem; }
+
+    /* Filters */
+    .filters input, .filters select {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+    }
+
+    /* Jobs */
+    .job {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .job:last-child { border-bottom: none; }
+
+    .job-title { font-weight: 600; }
+    .job small { color: var(--muted); }
+
+    .applied { background: var(--primary); }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      width: 300px;
+    }
+
+    .modal-content input {
+      width: 100%;
+      margin-bottom: 0.6rem;
+      padding: 0.45rem;
+    }
+
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Labour Job Seeking App</h1>
+  <button onclick="openProfile()">Edit Profile</button>
+</header>
+
+<section class="container">
+  <!-- Left panel -->
+  <div>
+    <div class="card profile">
+      <h3>Worker Profile</h3>
+      <p><strong>Name:</strong> <span id="pName"></span></p>
+      <p><strong>Skill:</strong> <span id="pSkill"></span></p>
+      <p><strong>Location:</strong> <span id="pLocation"></span></p>
+      <p><strong>Experience:</strong> <span id="pExp"></span> years</p>
+    </div>
+
+    <div class="card filters">
+      <h3>Job Search</h3>
+      <input type="text" id="searchInput" placeholder="Search job title" />
+      <select id="skillFilter">
+        <option value="">All Skills</option>
+        <option>Construction</option>
+        <option>Factory</option>
+        <option>Electrician</option>
+        <option>Warehouse</option>
+      </select>
+      <select id="locationFilter">
+        <option value="">All Locations</option>
+        <option>City Center</option>
+        <option>Industrial Zone</option>
+        <option>Site A</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Job list -->
+  <div class="card">
+    <h3>Available Jobs</h3>
+    
+    <div id="jobList"></div>
+  </div>
+</section>
+
+<!-- Profile Modal -->
+<div class="modal" id="profileModal">
+  <div class="modal-content">
+    <h3>Edit Profile</h3>
+    <input id="nameInput" placeholder="Name" />
+    <input id="skillInput" placeholder="Skill" />
+    <input id="locationInput" placeholder="Location" />
+    <input id="expInput" type="number" placeholder="Experience" />
+    <button onclick="saveProfile()">Save</button>
+  </div>
+</div>
+
+<script>
+  const worker = {
+    name: 'Ramesh Kumar',
+    skill: 'Construction',
+    location: 'City Center',
+    experience: 5
+  };
+
+  const jobs = [
+    { title: 'Construction Helper', skill: 'Construction', location: 'Site A', applied: false },
+    { title: 'Factory Worker', skill: 'Factory', location: 'Industrial Zone', applied: false },
+    { title: 'Electrician Assistant', skill: 'Electrician', location: 'City Center', applied: false },
+    { title: 'Warehouse Loader', skill: 'Warehouse', location: 'Industrial Zone', applied: false }
+  ];
+
+  function renderProfile() {
+    pName.textContent = worker.name;
+    pSkill.textContent = worker.skill;
+    pLocation.textContent = worker.location;
+    pExp.textContent = worker.experience;
+  }
+
+  function renderJobs() {
+    jobList.innerHTML = '';
+    const search = searchInput.value.toLowerCase();
+    const skill = skillFilter.value;
+    const location = locationFilter.value;
+
+    jobs
+      .filter(j => j.title.toLowerCase().includes(search))
+      .filter(j => !skill || j.skill === skill)
+      .filter(j => !location || j.location === location)
+      .forEach(job => {
+        const div = document.createElement('div');
+        div.className = 'job';
+        div.innerHTML = `
+          <div>
+            <div class="job-title">${job.title}</div>
+            <small>${job.skill} • ${job.location}</small>
+          </div>
+        `;
+
+        const btn = document.createElement('button');
+        btn.textContent = job.applied ? 'Applied' : 'Apply';
+        if (job.applied) btn.classList.add('applied');
+        btn.onclick = () => {
+          job.applied = true;
+          renderJobs();
+        };
+
+        div.appendChild(btn);
+        jobList.appendChild(div);
+      });
+  }
+
+  function openProfile() {
+    profileModal.style.display = 'flex';
+    nameInput.value = worker.name;
+    skillInput.value = worker.skill;
+    locationInput.value = worker.location;
+    expInput.value = worker.experience;
+  }
+
+  function saveProfile() {
+    worker.name = nameInput.value;
+    worker.skill = skillInput.value;
+    worker.location = locationInput.value;
+    worker.experience = expInput.value;
+    profileModal.style.display = 'none';
+    renderProfile();
+  }
+
+  window.onclick = e => {
+    if (e.target === profileModal) profileModal.style.display = 'none';
+  };
+
+  searchInput.oninput = renderJobs;
+  skillFilter.onchange = renderJobs;
+  locationFilter.onchange = renderJobs;
+
+  renderProfile();
+  renderJobs();
+</script>
+
+</body>
+</html>

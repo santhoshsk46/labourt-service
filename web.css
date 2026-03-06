@@ -1,0 +1,176 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    color: #333;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background: #1e293b;
+    color: #fff;
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.navbar nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #cbd5e1;
+    font-weight: 500;
+}
+
+.navbar nav a:hover {
+    color: #38bdf8;
+}
+
+.login-btn {
+    background: #38bdf8;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    color: #000;
+    cursor: pointer;
+    font-weight: 600;
+    
+}
+.login-btn:hover{
+    background-color: #008cc9;
+     transform: translateY(-2px);
+
+}
+
+/* Hero */
+.hero {
+    height: 100vh;
+    background: linear-gradient(to right, #0f172a, #1e293b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 70px;
+}
+
+.hero-content {
+    text-align: center;
+    color: #fff;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.hero-btn {
+    background: #38bdf8;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    
+}
+.hero-btn:hover{
+    background-color: #008cc9;
+     transform: translateY(4px);
+
+}
+/* About */
+.about {
+    padding: 80px 50px;
+    background: #fff;
+    text-align: center;
+}
+
+.about h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    max-width: 800px;
+    margin: auto;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.about-cards {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.card {
+    background: #f8fafc;
+    padding: 30px;
+    width: 280px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.card i {
+    font-size: 35px;
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+/* Contact */
+.contact {
+    padding: 80px 50px;
+    background: #0f172a;
+    color: #fff;
+    text-align: center;
+}
+
+.contact-box {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-box input,
+.contact-box textarea {
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+}
+
+.contact-box button {
+    margin-top: 15px;
+    background: #38bdf8;
+    padding: 12px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* Footer */
+footer {
+    background: #020617;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 15px;
+}

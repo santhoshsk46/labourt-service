@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Labour Job Portal - Login</title>
+<link rel="stylesheet" href="home.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+
+
+
+<!-- Login Card -->
+<section class="login-section">
+  <div class="login-card">
+    <h2>Login</h2>
+    <p>Select your role and enter credentials</p>
+
+    <!-- Role Tabs with Icons -->
+    <div class="role-tabs">
+      <button class="role-btn active" onclick="selectRole('labour')">
+        <i class="fas fa-hard-hat"></i> Labour
+      </button>
+      <button class="role-btn" onclick="selectRole('employer')">
+        <i class="fas fa-building"></i> Employer
+      </button>
+      <button class="role-btn" onclick="selectRole('admin')">
+        <i class="fas fa-user-shield"></i> Admin
+      </button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm">
+      <div class="input-group">
+        <i class="fas fa-phone"></i>
+        <input type="number" id="mobile" placeholder="Mobile Number" required>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="password" placeholder="Password" required>
+      </div>
+      <button type="submit" id="loginButton">Login</button>
+    </form>
+
+    <p id="message"></p>
+    <p class="register-link">New user? <a href="reg.html">Register here</a></p>
+  </div>
+</section>
+
+<script src="home.js"></script>
+</body>
+</html>

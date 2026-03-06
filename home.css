@@ -1,0 +1,118 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+
+/* Body & Navbar */
+body {
+  background: linear-gradient(to right, #0f172a, #1e293b);
+  min-height: 100vh;
+  color: #fff;
+}
+
+/* Navbar */
+.navbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 40px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.navbar .logo { font-weight:600; font-size:20px; }
+.navbar .nav-links { list-style:none; display:flex; gap:20px; }
+.navbar .nav-links li a { color:#fff; text-decoration:none; font-weight:500; transition:0.3s; }
+.navbar .nav-links li a:hover { color:#ffe066; }
+
+/* Login Section */
+.login-section {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:60px 20px;
+}
+
+.login-card {
+  background: #1e293b;
+  backdrop-filter: blur(12px);
+  padding: 35px 25px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 400px;
+  text-align:center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.login-card h2 { margin-bottom:10px; }
+.login-card p { font-size:14px; margin-bottom:20px; opacity:0.9; }
+
+/* Role Tabs */
+.role-tabs { display:flex; justify-content:space-between; margin-bottom:20px; }
+.role-btn {
+  flex:1;
+  margin:0 4px;
+  padding:8px 0;
+  border:none;
+  border-radius:25px;
+  background: rgba(255,255,255,0.3);
+  color:#111111;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.role-btn.active,
+.role-btn:hover { background: #38bdf8; }
+
+/* Input fields with icons */
+.input-group {
+  position: relative;
+  margin-bottom:15px;
+}
+.input-group i {
+  position:absolute;
+  top:50%;
+  left:12px;
+  transform:translateY(-50%);
+  color:#1f2933;
+  opacity:0.7;
+}
+.input-group input {
+  width:100%;
+  padding:12px 12px 12px 38px;
+  border-radius:10px;
+  border:none;
+  font-size:14px;
+}
+
+
+
+
+/* Login Button */
+form button {
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:25px;
+  font-weight:600;
+  cursor:pointer;
+  background: linear-gradient(135deg,#ffe066,#ff8787);
+  color:#1f2933;
+  transition:0.3s;
+  
+}
+form button:hover { transform: translateY(-3px); box-shadow:0 6px 15px rgba(0,0,0,0.2); }
+
+/* Message & Link */
+#message { margin-top:12px; font-size:14px; }
+.register-link { margin-top:10px; font-size:13px; }
+.register-link a { color:#ffe066; text-decoration:none; font-weight:600; }
+
+/* Mobile */
+@media(max-width:480px){
+  .role-tabs { flex-direction:column; }
+  .role-btn { margin:5px 0; }
+}

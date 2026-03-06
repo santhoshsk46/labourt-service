@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Labour Job Portal</title>
+    <link rel="stylesheet" href="web.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+    <div class="logo">
+        <i class="fas fa-helmet-safety"></i> LabourConnect
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="login-btn" onclick="openLogin()">
+        <i class="fas fa-user"></i> Login
+    </button>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Find Skilled Labour Jobs Easily</h1>
+        <p>Connecting skilled workers with trusted employers across your city.</p>
+        <button class="hero-btn" onclick="openLogin()">Get Started</button>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+    <h2>About LabourConnect</h2>
+    <p>
+        LabourConnect is a professional job-seeking platform designed for daily wage
+        workers, skilled labourers, and contractors. We simplify hiring and job searching
+        with location-based matching, verified profiles, and secure job requests.
+    </p>
+
+    <div class="about-cards">
+        <div class="card">
+            <i class="fas fa-search"></i>
+            <h3>Search Jobs</h3>
+            <p>Find work by skill, location, and daily wage.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-users"></i>
+            <h3>Verified Profiles</h3>
+            <p>Trusted labour profiles with ratings and experience.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-handshake"></i>
+            <h3>Easy Hiring</h3>
+            <p>Send work requests and manage jobs seamlessly.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+
+    <div class="contact-box">
+        <input type="text" placeholder="Your Name">
+        <input type="email" placeholder="Your Email">
+        <textarea placeholder="Your Message"></textarea>
+        <button onclick="sendMessage()">Send Message</button>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 LabourConnect. All Rights Reserved.</p>
+</footer>
+
+<script src="web.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Labour Job Portal - Register</title>
+<link rel="stylesheet" href="reg.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+
+
+<!-- Registration Card -->
+<section class="register-section">
+  <div class="register-card">
+    <h2>Register</h2>
+    <p>Select your role and fill details</p>
+
+    <!-- Role Tabs -->
+    <div class="role-tabs">
+      <button class="role-btn active" onclick="selectRole('labour')"><i class="fas fa-hard-hat"></i> Labour</button>
+      <button class="role-btn" onclick="selectRole('employer')"><i class="fas fa-building"></i> Employee</button>
+    </div>
+
+    <!-- Registration Form -->
+   <form id="registerForm" enctype="multipart/form-data">
+
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="name" placeholder="Full Name" required>
+      </div>
+      
+      <div class="input-group">
+        <i class="fas fa-phone"></i>
+        <input type="number" id="mobile" placeholder="Mobile Number" required>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-location"></i>
+        <input type="text" id="location" placeholder="Location" required>
+      </div> <!---->
+      
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="password" placeholder="Password" required>
+      </div>
+
+      <!-- Skills Dropdown for Labour -->
+      <div class="input-group" id="skillsGroup">
+        <i class="fas fa-tools"></i>
+        <select id="skills">
+          <option value="" disabled selected>Select your skill</option>
+          <option value="plumbing">Plumbing</option>
+          <option value="carpentry">Carpentry</option>
+          <option value="electrician">Electrician</option>
+          <option value="painting">Painting</option>
+          <option value="cleaning">Cleaning</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-id-card"></i>
+            <label>Aadhaar / ID Upload *</label>
+            <input type="file" id="idProof" accept=".jpg,.jpeg,.png,.pdf" required>
+            <small>Allowed: JPG, PNG, PDF</small>
+        </div>
+
+      <button type="submit" id="registerButton">Register</button>
+
+          </form>
+
+    <p id="message"></p>
+    <p class="login-link">Already have an account? <a href="home.html">Login here</a></p>
+  </div>
+</section>
+
+<script src="reg.js"></script>
+</body>
+</html>
